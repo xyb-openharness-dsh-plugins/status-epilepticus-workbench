@@ -1,0 +1,18 @@
+{
+  "packageName": "@xyb-community/status-epilepticus-workbench",
+  "title": "小定惊宝 SeizurePal · 癫痫持续状态与惊厥急症工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/status-epilepticus-workbench",
+  "description": "面向脑肿瘤及肿瘤代谢性脑病相关惊厥与癫痫持续状态患者家属的 5 分钟急救窗、发作日志与抗癫痫药管理工作台",
+  "slug": "status-epilepticus",
+  "targetUsers": "脑肿瘤/脑转移瘤或肿瘤相关惊厥风险患者及其照护者",
+  "scenario": "整理发作时长与频次日志、电解质与 ASM 血药浓度、5 分钟急诊红旗与家庭安全护理规范",
+  "completion": "完成 M0-M7 全周期开发、双门禁、16/16 单测、Puppeteer 截图验收、v0.1.0 发布及 DSH Desktop 装机",
+  "coreFlow": [
+    "5 分钟急救红旗与禁撬牙塞物核对",
+    "发作频次时长与电解质 ASM 指标卡",
+    "院前急救与抗癫痫药泳道",
+    "一图秀与急诊交接摘要"
+  ],
+  "layoutMode": "business-first",
+  "businessWidth": 0.65
+}

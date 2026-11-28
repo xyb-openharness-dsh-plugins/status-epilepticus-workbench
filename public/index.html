@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="healing-paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小定惊宝 SeizurePal · 癫痫持续状态与惊厥急症工作台</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="page-view.css">
+  <link rel="stylesheet" href="primer.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="prototype-bar">
+    <span>开发版 · 本机 SQLite 持久化 · 虚构合成示例直到导入真实资料（0 患者访谈 · 0 临床审核）</span>
+    <span>版本 <b>__VERSION_DISPLAY__</b></span>
+  </div>
+
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">惊</span>
+        <div>
+          <div class="brand-name">小定惊宝 SeizurePal</div>
+          <div class="brand-sub">癫痫持续状态与惊厥急症工作台</div>
+        </div>
+      </div>
+
+      <div class="profile-box">
+        <div class="profile-box-head">
+          <label for="profile-select">当前患者档案</label>
+          <button type="button" class="btn-mini" id="btn-new-profile" data-action="create-subject">＋ 新建档案</button>
+        </div>
+        <select id="profile-select" aria-label="切换患者档案"></select>
+        <div class="profile-meta" id="profile-meta"></div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div class="side-foot">
+        <div class="disclaimer-box">
+          <strong>5 分钟急救红旗 · 解读归医生</strong>
+          <p>小定惊宝仅做脑肿瘤/脑转移瘤及代谢性惊厥与癫痫持续状态（SE）家属急救与抗癫痫药（ASM）管理：4 组 8 项核心指标（单次发作持续时长、每周频次、ASM 谷浓度、血钠、血钙、血镁、ALT、血小板）、5 分钟急救红旗、禁撬牙塞物与禁酶诱导型抗癫痫药双红线、急救时间轴与抗癫痫用药泳道及临床研究粗筛。发作持续 ≥5 分钟请立即拨打 120 急救送医，本台不自诊、不给用药推荐。</p>
+        </div>
+        <div class="ver-row">
+          <b id="app-version">__VERSION_DISPLAY__</b><em id="app-build">__BUILD_DATE__</em>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace" id="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="btn-menu" aria-label="打开菜单">☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">看板</h1>
+            <div class="page-sub" id="page-sub">总览与急救红旗</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="ver-chip" id="ver-chip">__VERSION_DISPLAY__</span>
+          <button type="button" class="pill-btn" id="btn-data-dir" data-action="choose-data-dir" title="配置本机持久化数据目录">📁 资料目录</button>
+          <button type="button" class="pill-btn" id="btn-primer" data-primer-open title="癫痫持续状态与肿瘤惊厥科普概要">? 疾病概要</button>
+          <button type="button" class="pill-btn" id="btn-theme">切换主题</button>
+          <button type="button" class="pill-btn" id="btn-font">大字模式</button>
+          <button type="button" class="pill-btn accent" id="agent-toggle">AI 对话（演示）</button>
+        </div>
+      </header>
+
+      <div class="subtabs" id="subtabs" role="tablist"></div>
+
+      <main class="main" id="main" tabindex="-1"></main>
+
+      <footer class="footer">
+        <span>小定惊宝 SeizurePal · 癫痫持续状态与惊厥急症工作台（CX-014F · 本机数据不上传）</span>
+        <span>0 患者访谈 · 0 临床审核 · 急救先求助 · 解读归主诊医生</span>
+      </footer>
+    </div>
+
+    <div class="splitter" id="agent-splitter" role="separator" aria-label="调整 AI 对话宽度"></div>
+    <aside class="agent-pane collapsed" id="agent-pane" aria-label="AI 对话辅助面板">
+      <div class="agent-head">
+        <div>
+          <strong>AI 辅助整理（演示坞）</strong>
+          <small>已开启私密三出口隔离（is_private=1 不进入上下文）</small>
+        </div>
+        <button type="button" class="btn-mini" id="btn-agent-close">收起</button>
+      </div>
+      <div class="agent-body" id="agent-body">
+        <div class="agent-msg bot">您好，我是小定惊宝急救与随访整理助手。点击「送到 AI 整理」按钮会把脱敏后的客观事实草稿填入下方输入框（只填不自动发送），私密记录不会进入对话上下文。如遇发作持续 ≥5 分钟或连发意识未恢复，请立刻拨打 120 急救。</div>
+      </div>
+      <div class="agent-foot">
+        <textarea id="agent-input" rows="3" placeholder="在这里编辑要问神经科/肿瘤科医生或请 AI 整理的客观问题…"></textarea>
+        <div class="agent-foot-actions">
+          <button type="button" class="btn-primary" id="btn-agent-send">发送（演示）</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-form">
+      <div class="dialog-head">
+        <h3 id="dialog-title">登记</h3>
+        <button type="button" class="icon-btn" id="dialog-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+      <div class="dialog-foot">
+        <button type="button" class="btn-ghost" id="dialog-cancel">取消</button>
+        <button type="submit" class="btn-primary" id="dialog-submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="demo-data.js"></script>
+  <script src="primer-data.js"></script>
+  <script src="primer.js"></script>
+  <script src="page-view.js"></script>
+  <script src="trial-match.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

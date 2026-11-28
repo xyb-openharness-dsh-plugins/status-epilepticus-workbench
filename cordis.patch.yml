@@ -1,0 +1,5 @@
+- insert:
+    - id: status-epilepticus-main
+      name: "@xyb-community/status-epilepticus-workbench"
+      config:
+        root: !!js dshHomePath('status-epilepticus')

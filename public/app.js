@@ -18,6 +18,8 @@
     { key: 'timeline', label: '一图秀', sub: '急救时间轴与多指标趋势', subs: [{ key: 'chart', label: '多指标一图秀与泳道' }, { key: 'rescue', label: '院前急救时间轴细则' }] },
     { key: 'treatment', label: 'ASM 管理', sub: '抗癫痫药与血药浓度', subs: [{ key: 'regimen_plan', label: '规律服药与依从性' }, { key: 'ddi_screen', label: '避免酶诱导药 DDI 核对' }, { key: 'tdm_levels', label: '血药谷浓度监测记录' }] },
     { key: 'care', label: '肿瘤与急症', sub: '脑肿瘤/脑转移与电解质', subs: [{ key: 'electrolyte', label: '急症电解质危急值（低钠/钙/镁）' }, { key: 'tumor_eeg', label: '脑肿瘤原发灶与 EEG 报告' }, { key: 'toxicity', label: '肝毒性 ALT 与血小板 PLT' }] },
+    { key: 'rescue', label: '救治路径', sub: '4 条路径与应急医院', subs: [{ key: 'cards', label: '4 张救治路径卡与 6 维对比' }, { key: 'hospitals', label: '应急医院和医生 TOP 1–3' }] },
+    { key: 'score', label: '评分工作台', sub: 'ILAE · STESS · 电解质', subs: [{ key: 'multi', label: '多评分工作台' }] },
     { key: 'trials', label: '临床研究', sub: '癫痫持续状态精准粗筛', subs: [{ key: 'match', label: '临床研究粗筛对照' }, { key: 'saved', label: '已收藏待问' }] },
     { key: 'records', label: '资料与报告', sub: '检查报告与文档抽取', subs: [{ key: 'docs', label: '报告与原件' }, { key: 'hospitals', label: '就诊医院' }, { key: 'import', label: '本机文本抽取' }] },
     { key: 'visits', label: '复诊与私密', sub: '问题清单与私密隔离区', subs: [{ key: 'prep', label: '复诊问题清单' }, { key: 'feelings', label: '家属私密感受（三出口隔离）' }] }
@@ -32,6 +34,8 @@
       timeline: 'chart',
       treatment: 'regimen_plan',
       care: 'electrolyte',
+      rescue: 'cards',
+      score: 'multi',
       trials: 'match',
       records: 'docs',
       visits: 'prep'
@@ -668,6 +672,8 @@
       else if (state.page === 'timeline') mainEl.innerHTML = renderTimeline(prof, sKey)
       else if (state.page === 'treatment') mainEl.innerHTML = renderTreatment(prof, sKey)
       else if (state.page === 'care') mainEl.innerHTML = renderCare(prof, sKey)
+      else if (state.page === 'rescue') mainEl.innerHTML = state.sub.rescue === 'hospitals' ? window.SEIZURE_V02.renderHospitals() : window.SEIZURE_V02.renderPaths()
+      else if (state.page === 'score') mainEl.innerHTML = window.SEIZURE_V02.renderScore()
       else if (state.page === 'trials') mainEl.innerHTML = renderTrials(prof, sKey)
       else if (state.page === 'records') mainEl.innerHTML = renderRecords(prof, sKey)
       else if (state.page === 'visits') mainEl.innerHTML = renderVisits(prof, sKey)
@@ -942,6 +948,8 @@
     state: state,
     render: render,
     currentProfile: currentProfile,
+    toast: toast,
+    openModal: openModal,
     data: data
   }
 })()

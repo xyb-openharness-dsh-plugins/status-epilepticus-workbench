@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/status-epilepticus-workbench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向脑肿瘤及肿瘤代谢性脑病相关惊厥与癫痫持续状态患者家属的 5 分钟急救窗、发作日志与抗癫痫药管理工作台",
   "private": true,
   "type": "module",

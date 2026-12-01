@@ -40,6 +40,8 @@ export function createHostHandler(ctx, workbench) {
     mineruExtractLocal: (input) => workbench.mineruExtractLocal(input),
     mineruVerify: (input) => workbench.mineruVerify(input),
     saveHospital: (input) => workbench.saveHospital(input),
+    getSetting: (key) => workbench.getSetting(key),
+    setSetting: (key, value) => workbench.setSetting(key, value),
     listSubjects: () => workbench.listSubjects(),
     createSubject: (input) => workbench.createSubject(input),
     deleteSubject: (key) => workbench.deleteSubject(key),

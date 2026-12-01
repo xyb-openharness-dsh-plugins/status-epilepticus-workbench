@@ -187,6 +187,21 @@ export function createHandler({ apiBase = '', publicDir, services }) {
       } catch (error) { return sendJson(res, 400, { error: '档案操作失败', detail: String(error.message || error) }) }
     }
 
+    if (pathname === apiPrefix + '/settings' && services.getSetting) {
+      try {
+        if (req.method === 'GET') {
+          const key = new URL(req.url, 'http://localhost').searchParams.get('key') || ''
+          return sendJson(res, 200, { key, value: services.getSetting(key) })
+        }
+        if (req.method === 'POST') {
+          const body = await readJsonBody(req)
+          if (body.__overflow) return sendJson(res, 413, { error: '请求体过大' })
+          return sendJson(res, 200, services.setSetting(body.key, body.value))
+        }
+        return sendJson(res, 405, { error: 'Method not allowed' })
+      } catch (error) { return sendJson(res, 400, { error: '设置读写失败', detail: String(error.message || error) }) }
+    }
+
     if (pathname === apiPrefix + '/hospitals' && services.saveHospital) {
       if (req.method !== 'POST') return sendJson(res, 405, { error: 'Method not allowed' })
       try {

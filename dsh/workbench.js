@@ -96,6 +96,22 @@ export class Workbench {
     return addRecord(this.db, input)
   }
 
+  getSetting(key) {
+    this.open()
+    if (!/^se\.[\w:.-]{1,80}$/.test(String(key))) throw new Error('非法 setting key')
+    const row = this.db.prepare('SELECT value FROM app_setting WHERE key=?').get(key)
+    return row ? row.value : null
+  }
+
+  setSetting(key, value) {
+    this.open()
+    if (!/^se\.[\w:.-]{1,80}$/.test(String(key))) throw new Error('非法 setting key')
+    const v = String(value == null ? '' : value)
+    if (v.length > 200000) throw new Error('值过大')
+    this.db.prepare("INSERT INTO app_setting(key,value,updated_at) VALUES(?,?,datetime('now')) ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at").run(key, v)
+    return { key, ok: true }
+  }
+
   saveHospital(input) {
     this.open()
     return saveHospital(this.db, input)
